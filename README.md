@@ -29,7 +29,7 @@ Each exercise is a **pair of files** in `exercises/`: a `.md` lab guide (concept
 | # | Exercise | Theory Topic | Needs | Runtime |
 |---|----------|--------------|-------|---------|
 | 1 | Text Preprocessing Pipeline | 1.1 Text Preprocessing and Representations | Offline only (NLTK) | ~2 min |
-| 2 | Word Embeddings Exploration | 1.1 / 1.2 Semantic Similarity | Offline, downloads ~66MB GloVe model on first run | ~3 min |
+| 2 | Word Embeddings Exploration | 1.1 / 1.2 Semantic Similarity | Offline, downloads ~69MB GloVe vector file on first run (pandas/numpy only — no `gensim`) | ~3 min |
 | 3 | BM25 vs Semantic Search | 1.2 Semantic Similarity and Information Retrieval | Offline, downloads ~80MB sentence-embedding model on first run | ~2 min |
 | 4 | NER: Rule-based vs ML vs LLM | 1.3 NER, Text Classification, and NLP Evaluation | Azure OpenAI (`gpt-4o-mini`) for the LLM-based part only | ~2 min |
 
@@ -115,6 +115,7 @@ Every script reads its data from a CSV file in `data/` — nothing is hardcoded 
 | `AuthenticationError` / `401` from Azure OpenAI | Check `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_ENDPOINT` in `.env` are copied exactly from the Azure Portal's **Keys and Endpoint** page, with no extra spaces or quotes. |
 | `NotFoundError` / `404` referencing the model name | You're likely passing the **model name** instead of the **deployment name**. In Azure OpenAI, `AZURE_OPENAI_DEPLOYMENT` must match the deployment name you chose in Step 3 of the Azure setup (e.g. `gpt-4o-mini-deploy`), not `gpt-4o-mini` itself. |
 | `ModuleNotFoundError` for any package | Confirm your virtual environment is activated, then re-run `pip install -r requirements.txt`. |
+| A package fails to build from source with a C-compiler error (e.g. `error C2039`, `Failed building wheel for ...`) | Usually means you're on a very new Python version (e.g. 3.14) that a compiled package doesn't yet have a prebuilt installer for. Check `python --version` — this course is tested against **Python 3.10–3.12**; if you're on something newer, install 3.11 or 3.12 alongside your existing Python (`py -0p` on Windows to list installed versions, then `py -3.11 -m venv module1-env` to create the environment with that specific version) and recreate your virtual environment with it. Exercise 2 in this package no longer depends on `gensim` specifically (a common source of this error) and works fine on newer Python versions, but other libraries in later modules may not yet. |
 
 ---
 
