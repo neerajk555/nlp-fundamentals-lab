@@ -1,0 +1,17 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+module1-env/
+venv/
+.venv/
+
+# Generated output from running the exercises
+embedding_plot.png
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/

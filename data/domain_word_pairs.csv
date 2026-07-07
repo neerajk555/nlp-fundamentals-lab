@@ -1,0 +1,11 @@
+pair_id,word1,word2,category,domain
+P001,king,queen,general,general
+P002,man,woman,general,general
+P003,paris,france,general,general
+P004,loan,credit,domain_specific,banking
+P005,diagnosis,prognosis,domain_specific,healthcare
+P006,interest,penalty,domain_specific,banking
+P007,symptom,treatment,domain_specific,healthcare
+P008,mortgage,collateral,domain_specific,banking
+P009,fever,infection,domain_specific,healthcare
+P010,deposit,withdrawal,domain_specific,banking
